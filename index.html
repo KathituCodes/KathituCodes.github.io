@@ -14,7 +14,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.08;margin:0}
-h2{font-size:clamp(28px,4vw,36px);color:var(--blue);text-align:center;font-weight:700;margin-bottom:36px}
+h2{font-size:clamp(26px,3.4vw,30px);color:var(--blue);text-align:center;font-weight:700;margin-bottom:36px}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
 section{padding-block:clamp(48px,7vw,88px)}
@@ -39,26 +39,30 @@ a:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
 </style>
 <header class="top" id="top"><div class="wrap">
 <a class="me" href="#home"><img class="av" src="photo.jpg" alt="">Urbanus Kathitu</a>
-<nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://drive.google.com/file/d/1qoQmKQsTa_Qb1vz32ZIe7MYApte2AG6s/view">Resume</a></nav>
+<nav class="links" aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="Urbanus-Kathitu-CV.pdf">Resume</a></nav>
 </div></header>
 
 <style>
 #home{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:90px 16px 60px}
-.blob{position:absolute;pointer-events:none}
-.bl1{width:clamp(160px,22vw,260px);left:-60px;top:-50px;fill:var(--b1)}
-.bl2{width:clamp(180px,24vw,300px);right:12%;top:-90px;fill:var(--b2);transform:rotate(18deg)}
-.bl3{width:clamp(150px,18vw,230px);right:-70px;bottom:6%;fill:var(--b3)}
-.bl4{width:clamp(120px,14vw,180px);left:6%;bottom:-60px;fill:var(--b4)}
-#home h1{font-size:clamp(40px,7vw,64px);font-weight:800;position:relative}
-#home .sub{font-style:italic;font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:18px 0 0;position:relative}
+.bl{position:absolute;pointer-events:none;height:auto;transform-origin:center;animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(0) rotate(var(--r))}to{transform:scale(1) rotate(var(--r))}}
+#home h1{font-size:clamp(36px,5.5vw,46px);font-weight:700;position:relative;z-index:1}
+#home .sub{font-style:italic;font-size:clamp(18px,2.2vw,22px);color:var(--mute);margin:18px 0 0;position:relative;z-index:1}
 .down{position:absolute;bottom:24px;left:50%;translate:-50% 0;width:44px;height:44px;display:grid;place-items:center;color:var(--mute);animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 </style>
 <section id="home">
-<svg class="blob bl1" viewBox="0 0 200 200" aria-hidden="true"><path d="M44 18c30-22 92-12 116 22s14 86-22 112-92 30-118 4S14 40 44 18z"/></svg>
-<svg class="blob bl2" viewBox="0 0 200 200" aria-hidden="true"><path d="M120 10c34 10 62 56 54 100s-46 84-86 80-60-40-48-82S86 0 120 10z"/></svg>
-<svg class="blob bl3" viewBox="0 0 200 200" aria-hidden="true"><path d="M60 30c40-26 108-10 124 34s-20 104-64 116S20 160 18 114 20 56 60 30z"/></svg>
-<svg class="blob bl4" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14c46 0 86 38 82 82s-48 90-92 86S10 140 16 96 54 14 100 14z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:-9%;top:-14%;width:clamp(99px,20vw,280px);fill:var(--b1);--r:0deg;animation-delay:0.05s"><path d="M70 12c26-10 52 18 64 4s44-8 50 22-22 38-12 64-6 70-44 74-34-30-62-26-60-18-56-52 30-30 20-56 14-24 40-30z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:20%;top:-10%;width:clamp(90px,20vw,280px);fill:var(--b1);--r:30deg;animation-delay:0.25s"><path d="M70 12c26-10 52 18 64 4s44-8 50 22-22 38-12 64-6 70-44 74-34-30-62-26-60-18-56-52 30-30 20-56 14-24 40-30z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:52%;top:-20%;width:clamp(99px,22vw,308px);fill:var(--b2);--r:20deg;animation-delay:0.15s"><path d="M120 10c34 10 62 56 54 100s-46 84-86 80-60-40-48-82S86 0 120 10z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:88%;top:4%;width:clamp(45px,10vw,140px);fill:var(--b3);--r:-20deg;animation-delay:0.45s"><path d="M44 18c30-22 92-12 116 22s14 86-22 112-92 30-118 4S14 40 44 18z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:-6%;top:24%;width:clamp(63px,14vw,196px);fill:var(--b3);--r:10deg;animation-delay:0.35s"><path d="M120 10c34 10 62 56 54 100s-46 84-86 80-60-40-48-82S86 0 120 10z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:92%;top:44%;width:clamp(63px,14vw,196px);fill:var(--b4);--r:0deg;animation-delay:0.3s"><path d="M60 30c40-26 108-10 124 34s-20 104-64 116S20 160 18 114 20 56 60 30z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:79%;top:56%;width:clamp(40px,6vw,84px);fill:var(--b2);--r:0deg;animation-delay:0.6s"><path d="M100 14c46 0 86 38 82 82s-48 90-92 86S10 140 16 96 54 14 100 14z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:7%;top:64%;width:clamp(40px,8vw,112px);fill:var(--b1);--r:0deg;animation-delay:0.5s"><path d="M100 14c46 0 86 38 82 82s-48 90-92 86S10 140 16 96 54 14 100 14z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:12%;top:82%;width:clamp(99px,22vw,308px);fill:var(--b4);--r:-10deg;animation-delay:0.4s"><path d="M60 30c40-26 108-10 124 34s-20 104-64 116S20 160 18 114 20 56 60 30z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:46%;top:76%;width:clamp(90px,20vw,280px);fill:var(--b3);--r:15deg;animation-delay:0.2s"><path d="M44 18c30-22 92-12 116 22s14 86-22 112-92 30-118 4S14 40 44 18z"/></svg>
+<svg class="bl" viewBox="0 0 200 200" aria-hidden="true" style="left:88%;top:84%;width:clamp(54px,12vw,168px);fill:var(--b1);--r:40deg;animation-delay:0.55s"><path d="M70 12c26-10 52 18 64 4s44-8 50 22-22 38-12 64-6 70-44 74-34-30-62-26-60-18-56-52 30-30 20-56 14-24 40-30z"/></svg>
 <div>
 <h1>Hi, I'm Urbanus.</h1>
 <p class="sub">I'm a data scientist who builds models people can understand.</p>
@@ -70,7 +74,7 @@ a:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
 .ab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .photo{position:relative;aspect-ratio:1;max-width:300px;width:100%;margin-inline:auto}
 .photo svg{width:100%;height:100%;display:block}
-.ab h3{font-size:22px;color:var(--blue);text-align:left;margin-bottom:18px}
+.ab h3{font-size:24px;font-weight:700;color:var(--blue);text-align:left;margin-bottom:18px}
 .ab p{color:var(--mute);margin:0 0 14px;max-width:60ch}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin-top:56px}
 .two h3{font-size:20px;color:var(--blue);margin-bottom:18px}
@@ -78,6 +82,7 @@ a:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
 .job b{display:block}
 .job span{color:var(--mute)}
 .sk{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{padding-left:14px;position:relative}.sk li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--b2)}
 .sk li{color:var(--mute)}
 .ph{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
 @media(max-width:720px){.ab,.two{grid-template-columns:1fr}}
@@ -108,19 +113,26 @@ a:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
 <div class="job"><b>Yaya Centre (2023)</b><span>Data Analytics and Customer Support (Contract)</span></div>
 <div class="job"><b>Loraaf Contractors and Suppliers (2021 - 2023)</b><span>Site Engineer (Contract)</span></div>
 <div class="job"><b>Kenya Urban Roads Authority (2021)</b><span>Engineer</span></div>
-<a class="more" href="https://drive.google.com/file/d/1qoQmKQsTa_Qb1vz32ZIe7MYApte2AG6s/view">Access My Resume →</a>
+<a class="more" href="Urbanus-Kathitu-CV.pdf">Access My Resume →</a>
 </div>
 <div>
 <h3>Key skills</h3>
 <ul class="sk">
-<li>SQL: CTEs, window functions, joins, pivots</li>
-<li>Python: pandas, scikit-learn</li>
-<li>Interpretable machine learning</li>
-<li>Data cleaning and preprocessing</li>
-<li>Power BI dashboards</li>
-<li>Model deployment with Streamlit</li>
-<li>Workflow automation with n8n</li>
-<li>Teaching and public speaking</li>
+<li>Python: pandas, NumPy, scikit-learn</li>
+<li>SQL: CTEs, window functions, query optimization</li>
+<li>Machine learning: classification, regression, XGBoost, LightGBM</li>
+<li>Model evaluation: precision, recall, confusion matrix</li>
+<li>Model explainability with SHAP</li>
+<li>Statistical analysis and A/B testing</li>
+<li>Time series forecasting</li>
+<li>Power BI (DAX) and Tableau</li>
+<li>Model deployment: Streamlit and FastAPI</li>
+<li>MLOps: ML pipelines, model deployment and monitoring</li>
+<li>AI agents and workflow design</li>
+<li>Generative AI and prompt engineering</li>
+<li>Responsible AI use (AI Fluency framework)</li>
+<li>Git and GitHub</li>
+<li>Public speaking and stakeholder communication</li>
 </ul>
 </div>
 </div>
@@ -134,7 +146,7 @@ a:focus-visible{outline:3px solid var(--b3);outline-offset:2px}
 .th{aspect-ratio:16/10;border-radius:10px;overflow:hidden;transition:transform .25s,box-shadow .25s}
 .th svg{width:100%;height:100%;display:block}
 .pc:hover .th{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.12)}
-.pc h3{font-size:clamp(22px,2.6vw,28px);color:var(--blue);font-weight:700;margin-top:10px}
+.pc h3{font-size:24px;color:var(--blue);font-weight:700;margin-top:10px}
 .pc p{margin:0;color:var(--mute)}
 .pc .tg{font-size:14px;color:var(--mute);font-weight:600}
 .pc .todo{font-size:13px;color:var(--mute);font-style:italic}
@@ -161,7 +173,7 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px
 <h2>Getting in touch</h2>
 <p>Email is the best way to reach me. I am happy to walk through any of these projects in detail.</p>
 <div class="cl">
-<div><span>Email (preferred)</span><a class="more" style="min-height:0" href="mailto:Peterkathitu@gmail.com">Peterkathitu@gmail.com</a></div>
+<div><span>Email (preferred)</span><a class="more" style="min-height:0" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=peterkathitu@gmail.com" target="_blank" rel="noopener">peterkathitu@gmail.com</a></div>
 <div><span>LinkedIn</span><a class="more" style="min-height:0" href="https://www.linkedin.com/in/urbanus-kathitu-19792a96/">urbanus-kathitu</a></div>
 <div><span>GitHub</span><a class="more" style="min-height:0" href="https://github.com/KathituCodes">KathituCodes</a></div>
 <div><span>Instagram</span><a class="more" style="min-height:0" href="https://www.instagram.com/kat_codes_/">@kat_codes_</a></div>
@@ -171,6 +183,634 @@ footer{text-align:center;padding:28px 16px 40px;color:var(--mute);font-size:14px
 
 
 
+<style>
+.pp{display:none;padding:96px max(5vw,16px) 64px}
+body.page>section:not(.pp),body.page>hr,body.page>footer{display:none!important}
+body.page .pp.on{display:block}
+.pp .in{max-width:880px;margin:0 auto}
+.pp .back{color:var(--blue);font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.pp h1{font-size:clamp(30px,4.6vw,44px);color:var(--blue);margin:10px 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.acts a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:8px;border:2px solid var(--b1);font-weight:700;text-decoration:none;color:var(--blue)}
+.acts a.pri{background:var(--b1);color:#fff}
+.md{font-size:16px}
+.md h2{font-size:26px;color:var(--blue);text-align:left;margin:36px 0 12px}
+.md h3{font-size:19px;margin:22px 0 8px}
+.md p,.md li{color:var(--ink)}
+.md img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.md hr{margin:32px 0}
+.md table{border-collapse:collapse;width:100%;font-size:15px}
+.md th,.md td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.md th{background:var(--card)}
+.md .scroll{margin:12px 0}
+.md pre{background:light-dark(#f1f3f6,#1a1f28);padding:14px;border-radius:8px;font-size:13.5px;line-height:1.5}
+.md code{font-size:.9em}
+.md details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0;background:var(--card)}
+.md summary{cursor:pointer;min-height:32px}
+.md a{color:var(--b2)}
+.md a img{border:0}
+</style>
+<section class="pp" id="berka"><div class="in"><a class="back" href="#projects">← Back to projects</a><h1>Berka Bank: Spotting Risky Loans with SQL</h1><div class="acts"><a class="pri" href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">Live Streamlit dashboard</a><a class="" href="https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard/blob/main/Doc/Berka_Bank_Loan_Default_Risk_Documentation..pdf">Documentation (PDF)</a><a class="" href="https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard">GitHub repository</a></div><div class="md">
+<p>Using SQL on <strong>1,056,320 real bank transactions</strong>, I built three early-warning signals for loan default and shipped them as a live, interactive dashboard. The strongest signal: <strong>borrowers in the lowest 20% by average balance defaulted at 37.50%, about 13 times the 2.85% rate of the highest 20%.</strong></p>
+<p><strong><a href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">View the live dashboard</a></strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>At a glance</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data</td>
+<td>8 linked tables from a Czech bank, 1993 to 1998; 682 loans, 76 of them bad (11.1%)</td>
+</tr>
+<tr>
+<td>Built</td>
+<td>A PostgreSQL database, 3 analytical queries, and a Streamlit + Plotly dashboard</td>
+</tr>
+<tr>
+<td>Key techniques</td>
+<td>Chained CTEs, <code>NTILE</code>, <code>LAG</code> and <code>ROW_NUMBER</code> window functions</td>
+</tr>
+<tr>
+<td>Performance fix</td>
+<td>One query cut from more than an hour to under 5 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Situation</h2>
+<p>A Czech bank issued 682 loans, and <strong>76 of them (11.1%) went bad</strong>. The question was whether those borrowers could have been spotted earlier from their everyday account behaviour.</p>
+<p>The raw data was not ready to query:</p>
+<ul>
+<li><strong>Eight semicolon-separated files</strong> that had to be modelled and loaded into a relational database in the right order.</li>
+<li><strong>A file that wouldn't load:</strong> <code>district.csv</code> used <code>?</code> for missing values, which PostgreSQL rejects in numeric columns.</li>
+<li><strong>Czech labels and coded dates:</strong> transaction types such as <code>PRIJEM</code> (money in) and <code>VYBER</code> (cash withdrawal), and dates stored as <code>YYMMDD</code> codes. A wrong label returns a wrong answer with no error.</li>
+<li><strong>Four loan outcomes, not two:</strong> A (repaid, 203), C (running fine, 403), B (ended unpaid, 31) and D (running, client in trouble, 45).</li>
+</ul>
+<h2>Task</h2>
+<p>Find out whether account behaviour can flag a risky borrower, using SQL alone, and present the results so a non-technical credit team can explore them. I framed it as one question for each stage at which a lender can act:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before lending</td>
+<td>Do customers who keep more money in their account default less?</td>
+</tr>
+<tr>
+<td>After lending</td>
+<td>Does a sudden drop in account activity signal trouble?</td>
+</tr>
+<tr>
+<td>Before the final default</td>
+<td>Can we spot borrowers pulling their money out ahead of defaulting?</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Action</h2>
+<p><strong>1. Built the database</strong>
+- Designed eight PostgreSQL tables with primary and foreign keys, and loaded them in dependency order (district first, card last) through DBeaver.
+- Fixed <code>district.csv</code> in Python before loading: read <code>?</code> as missing (one value each in A12 and A15) and filled them with the column average. This is regional data that the transaction queries don't depend on, so filling beat deleting a district.
+- Verified every table's row count after loading (for example, 1,056,320 transactions and 682 loans).</p>
+<p><strong>2. Understood the data before querying it</strong>
+- Read the dataset's original project description first.
+- Merged the four loan statuses into GOOD (A, C) and BAD (B, D), the binary framing used in credit scoring.
+- Translated and counted the Czech transaction labels so every filter used the right one.</p>
+<p><strong>3. Wrote three queries, one technique each</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Approach</th>
+<th>SQL technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Balance vs default</td>
+<td>Average balance per account, split into five equal groups; compare the bottom and top 20% default rates</td>
+<td>Chained CTEs, <code>NTILE(5)</code></td>
+</tr>
+<tr>
+<td>2. Activity drop</td>
+<td>Transactions per account per month, set beside the previous month; flag drops over 40%</td>
+<td><code>LAG()</code></td>
+</tr>
+<tr>
+<td>3. Cash-out</td>
+<td>Each BAD-loan account's latest transaction vs its average monthly income; flag outflows above a cut-off</td>
+<td><code>ROW_NUMBER()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>4. Solved three problems along the way</strong>
+- <strong>A query that didn't scale.</strong> My first Query 3 looked up each account's latest transaction by re-scanning the table for every row, over a million lookups. It ran for more than an hour. Rewriting it to rank all rows newest first in a single pass with <code>ROW_NUMBER()</code> brought it to <strong>under 5 seconds</strong>.
+- <strong>A false alarm.</strong> December 1998 kept topping Query 2's drop list. I traced it to the dataset ending partway through that month, so accounts only looked quiet. In production I would exclude the latest, incomplete month.
+- <strong>A cut-off with no single right answer.</strong> I ran Query 3 at both 80% and 50% of income and reported both, because where the line sits is a business decision.</p>
+<p><strong>5. Shipped a dashboard</strong>
+- Exported each query's results and built an interactive <strong>Streamlit + Plotly</strong> dashboard, so anyone can explore the findings in a browser without SQL.</p>
+<h2>Result</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Finding</th>
+<th>How a bank would use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average balance</td>
+<td><strong>37.50%</strong> default rate in the lowest 20% vs <strong>2.85%</strong> in the highest 20%: about <strong>13x</strong></td>
+<td>An input to the credit score</td>
+</tr>
+<tr>
+<td>Activity drop</td>
+<td>Drops of up to <strong>90%</strong> in a month (for example, 18 transactions falling to 3); December 1998 identified as a data artefact</td>
+<td>Post-loan monitoring, on completed months only</td>
+</tr>
+<tr>
+<td>Cash-out</td>
+<td>At 80% no account was flagged. At 50%, <strong>account 10857</strong> was flagged: the largest bad loan (385,560), with a last transfer out worth <strong>73.68%</strong> of its monthly income</td>
+<td>A fraud check on top of the credit score, with the cut-off set by the credit team</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Query 3 result is a precision versus recall trade-off. A strict cut-off flags fewer honest customers but misses real risk; a loose one catches more risk but creates more false alarms.</p>
+<p><strong>Limitations and next steps</strong>
+- <strong>Query 1 uses balances from the whole account history,</strong> including after each loan was issued. A borrower already in default will show a low balance because of it, which could inflate the 13x gap. Next step: use only transactions dated before each loan.
+- <strong>Small groups:</strong> the lowest-balance group has only 40 loans (15 bad), so 37.50% is directional. Comparing all five groups would show whether risk rises steadily with balance.
+- <strong>Queries 2 and 3 are not yet validated against outcomes.</strong> Testing them on GOOD loans too would measure how many honest customers each flag would catch.</p>
+<hr />
+<h2>Tools</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL, DBeaver</td>
+<td>Database, table design, data loading, queries</td>
+</tr>
+<tr>
+<td>Python (pandas) in Google Colab</td>
+<td>Fixing the missing values in the district file</td>
+</tr>
+<tr>
+<td>Python, Streamlit, Plotly</td>
+<td>Interactive dashboard</td>
+</tr>
+<tr>
+<td>Git, GitHub</td>
+<td>Version control</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Repository</h2>
+<pre><code>├── berka_dashboard.py                      # Streamlit dashboard
+├── requirements.txt                        # Python dependencies
+├── Querying_the_Berka_Bank_Data.sql        # The three queries, with notes
+├── Handling_district_missing_values.ipynb  # Fix for the district file
+├── README.md
+└── data/
+    ├── query1_balance_vs_default.csv
+    ├── query2_velocity_drop.csv
+    ├── query3_cashout_risk_50%.csv         # Query 3 at the 50% cut-off
+    └── query4_cashout_risk_80%.csv         # Query 3 at the 80% cut-off
+</code></pre>
+<hr />
+<h2>Technical Detail</h2>
+<details>
+<summary><b>Query 1 SQL: average balance vs default</b></summary>
+<pre><code class="language-sql">WITH account_avg_balance AS (
+    SELECT account_id, ROUND(AVG(balance), 2) AS avg_balance
+    FROM trans
+    GROUP BY account_id
+),
+account_percentiles AS (
+    SELECT account_id, avg_balance,
+           NTILE(5) OVER (ORDER BY avg_balance) AS balance_group
+    FROM account_avg_balance
+),
+top_and_bottom AS (
+    SELECT account_id, avg_balance,
+           CASE WHEN balance_group = 1 THEN 'BOTTOM 20%'
+                WHEN balance_group = 5 THEN 'TOP 20%' END AS balance_tier
+    FROM account_percentiles
+    WHERE balance_group IN (1, 5)
+)
+SELECT top_and_bottom.balance_tier,
+       COUNT(loan.loan_id) AS total_loans,
+       SUM(CASE WHEN loan.status IN ('B','D') THEN 1 ELSE 0 END) AS bad_loans,
+       ROUND(SUM(CASE WHEN loan.status IN ('B','D') THEN 1 ELSE 0 END) * 100.0
+             / COUNT(loan.loan_id), 2) AS default_rate_percent
+FROM top_and_bottom
+JOIN loan ON top_and_bottom.account_id = loan.account_id
+GROUP BY top_and_bottom.balance_tier
+ORDER BY top_and_bottom.balance_tier;
+</code></pre>
+<p>All three queries are in <code>Querying_the_Berka_Bank_Data.sql</code>.</p>
+</details>
+<details>
+<summary><b>Problems I hit while building the database, and the fixes</b></summary>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>District file would not load</td>
+<td>Missing values written as <code>?</code></td>
+<td>Read <code>?</code> as missing in pandas and filled with the column average before loading</td>
+</tr>
+<tr>
+<td>District table didn't match the file</td>
+<td>The file's first column is <code>A1</code>; the table expected another name</td>
+<td>Recreated the table with columns <code>A1</code> to <code>A16</code> to match the file</td>
+</tr>
+<tr>
+<td>Error during loading</td>
+<td>Some rows broke the table's rules</td>
+<td>Turned off batch insert in DBeaver (batch size 1), then confirmed row counts</td>
+</tr>
+<tr>
+<td>Query 3 ran for over an hour</td>
+<td>A correlated lookup repeated for each of 1,056,320 rows</td>
+<td>Single-pass ranking with <code>ROW_NUMBER()</code></td>
+</tr>
+<tr>
+<td>December 1998 looked high risk</td>
+<td>The dataset ends partway through the month</td>
+<td>Treated as a data artefact; exclude the latest month in production</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><b>How to run or rebuild the project</b></summary>
+<p><strong>Option 1: View the results.</strong> Open the <a href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">live dashboard</a>. Nothing to install.</p>
+<p><strong>Option 2: Run the dashboard locally</strong> (Python 3.8+; no database needed, since it reads the CSVs in <code>data/</code>):</p>
+<pre><code class="language-bash">git clone https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard.git
+cd Berka-Bank-SQL-Analytics-and-Dashboard
+pip install -r requirements.txt
+streamlit run berka_dashboard.py
+</code></pre>
+<p><strong>Option 3: Rebuild the database</strong> (Python 3.8+, PostgreSQL, DBeaver or any PostgreSQL client):</p>
+<ol>
+<li><strong>Download</strong> the eight CSVs from <a href="https://www.kaggle.com/datasets/marceloventura/the-berka-dataset">Kaggle</a>. They are semicolon-separated, dates are <code>YYMMDD</code>, and labels are in Czech:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Czech</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PRIJEM</td>
+<td>Credit (money in)</td>
+</tr>
+<tr>
+<td>VYDAJ</td>
+<td>Debit (money out)</td>
+</tr>
+<tr>
+<td>VYBER</td>
+<td>Cash withdrawal</td>
+</tr>
+<tr>
+<td>VKLAD</td>
+<td>Cash deposit</td>
+</tr>
+<tr>
+<td>PREVOD NA UCET</td>
+<td>Transfer to another account</td>
+</tr>
+<tr>
+<td>PREVOD Z UCTU</td>
+<td>Transfer from another account</td>
+</tr>
+<tr>
+<td>VYBER KARTOU</td>
+<td>Card withdrawal</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><strong>Clean the district file:</strong></li>
+</ol>
+<p><code>python
+   import pandas as pd
+   df = pd.read_csv('district.csv', sep=';', na_values=['?'])
+   print(df.isnull().sum())                     # A12 and A15 each have 1 missing value
+   df['A12'] = df['A12'].fillna(df['A12'].mean())
+   df['A15'] = df['A15'].fillna(df['A15'].mean())
+   df.to_csv('district_clean.csv', sep=';', index=False)</code></p>
+<p>Import <code>district_clean.csv</code>, not the original.</p>
+<ol>
+<li><strong>Create the tables:</strong></li>
+</ol>
+<p>```sql
+   CREATE TABLE account (
+       account_id   INTEGER PRIMARY KEY,
+       district_id  INTEGER,
+       frequency    VARCHAR(50),
+       date         VARCHAR(10)
+   );</p>
+<p>CREATE TABLE client (
+       client_id    INTEGER PRIMARY KEY,
+       birth_number VARCHAR(10),
+       district_id  INTEGER
+   );</p>
+<p>CREATE TABLE district (
+       A1 INTEGER PRIMARY KEY, A2 VARCHAR(100), A3 VARCHAR(100),
+       A4 INTEGER, A5 INTEGER, A6 INTEGER, A7 INTEGER, A8 INTEGER, A9 INTEGER,
+       A10 DECIMAL(5,1), A11 INTEGER, A12 DECIMAL(5,2), A13 DECIMAL(5,2),
+       A14 INTEGER, A15 INTEGER, A16 INTEGER
+   );</p>
+<p>CREATE TABLE disp (
+       disp_id    INTEGER PRIMARY KEY,
+       client_id  INTEGER REFERENCES client(client_id),
+       account_id INTEGER REFERENCES account(account_id),
+       type       VARCHAR(20)
+   );</p>
+<p>CREATE TABLE loan (
+       loan_id    INTEGER PRIMARY KEY,
+       account_id INTEGER REFERENCES account(account_id),
+       date       VARCHAR(10),
+       amount     DECIMAL(12,2),
+       duration   INTEGER,
+       payments   DECIMAL(12,2),
+       status     VARCHAR(2)
+   );</p>
+<p>CREATE TABLE "order" (
+       order_id   INTEGER PRIMARY KEY,
+       account_id INTEGER REFERENCES account(account_id),
+       bank_to    VARCHAR(10),
+       account_to VARCHAR(20),
+       amount     DECIMAL(12,2),
+       k_symbol   VARCHAR(20)
+   );</p>
+<p>CREATE TABLE trans (
+       trans_id   INTEGER PRIMARY KEY,
+       account_id INTEGER REFERENCES account(account_id),
+       date       VARCHAR(10),
+       type       VARCHAR(20),
+       operation  VARCHAR(50),
+       amount     DECIMAL(12,2),
+       balance    DECIMAL(12,2),
+       k_symbol   VARCHAR(20),
+       bank       VARCHAR(10),
+       account    VARCHAR(20)
+   );</p>
+<p>CREATE TABLE card (
+       card_id  INTEGER PRIMARY KEY,
+       disp_id  INTEGER REFERENCES disp(disp_id),
+       type     VARCHAR(20),
+       issued   VARCHAR(30)
+   );
+   ```</p>
+<p>District columns: A1 = district ID, A2 = name, A3 = region, A4 = population, A11 = average salary, A12 and A13 = unemployment rate 1995 and 1996, A15 and A16 = crimes 1995 and 1996.</p>
+<ol>
+<li>
+<p><strong>Load the CSVs in this order</strong>, because of the foreign keys: district, account, client, disp, loan, order, trans, card. In DBeaver: right-click the table &gt; <strong>Import Data</strong> &gt; CSV &gt; set the delimiter to <code>;</code> &gt; tick <strong>Header row</strong> &gt; Finish. If a batch insert error appears, set the batch size to 1.</p>
+</li>
+<li>
+<p><strong>Check the row counts:</strong></p>
+</li>
+</ol>
+<p><code>sql
+   SELECT COUNT(*) FROM account;   -- 4,500
+   SELECT COUNT(*) FROM client;    -- 5,369
+   SELECT COUNT(*) FROM district;  -- 77
+   SELECT COUNT(*) FROM disp;      -- 5,369
+   SELECT COUNT(*) FROM loan;      -- 682
+   SELECT COUNT(*) FROM "order";   -- 6,471
+   SELECT COUNT(*) FROM trans;     -- 1,056,320
+   SELECT COUNT(*) FROM card;      -- 892</code></p>
+<p>Then run the queries in <code>Querying_the_Berka_Bank_Data.sql</code>.</p>
+</details>
+<hr />
+<h2>Connect</h2>
+<ul>
+<li><strong>GitHub:</strong> <a href="https://github.com/KathituCodes">github.com/KathituCodes</a></li>
+<li><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=peterkathitu@gmail.com" target="_blank" rel="noopener">peterkathitu@gmail.com</a></li>
+<li><strong>Dashboard:</strong> <a href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">Live on Streamlit</a></li>
+</ul></div><a class="back" href="#projects">← Back to projects</a></div></section>
+<section class="pp" id="cafe"><div class="in"><a class="back" href="#projects">← Back to projects</a><h1>Cafe Sales: Data Cleaning, EDA and Power BI Dashboard</h1><div class="acts"><a class="pri" href="https://github.com/KathituCodes/Dirty-Cafe-Data-Cleaning-and-BI-Dashboard/blob/main/Doc/Cafe_Sales_Data_Cleaning_Documentation.pdf">Documentation (PDF)</a><a class="" href="https://github.com/KathituCodes/Dirty-Cafe-Data-Cleaning-and-BI-Dashboard/blob/main/BI%20Dashboard/Cafe%20Sales%20Dashboard.pbix">Power BI file (.pbix)</a><a class="" href="https://github.com/KathituCodes/Dirty-Cafe-Data-Cleaning-and-BI-Dashboard">GitHub repository</a></div><div class="md">
+<p>I turned a deliberately corrupted 10,000-row cafe sales export into a validated, analysis-ready dataset of <strong>9,518 transactions</strong>, then built a Power BI dashboard on top of it. Along the way I found and fixed a silent imputation bug in my own pipeline, and added automated checks so it can't happen again.</p>
+<hr />
+<h2>Dashboard</h2>
+<p><img alt="Cafe Sales Overview dashboard" src="cafe-dashboard.jpg" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>At a glance</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows kept</td>
+<td>9,518 of 10,000 (95.2%)</td>
+</tr>
+<tr>
+<td>Missing cells</td>
+<td>10,082 before, 0 after</td>
+</tr>
+<tr>
+<td>Rule checks passed</td>
+<td>One price per item, Quantity x Price = Total, no duplicates, valid quantities</td>
+</tr>
+<tr>
+<td>Total revenue (2023)</td>
+<td>$84,901.50 across 28,757 units</td>
+</tr>
+<tr>
+<td>Reproducible</td>
+<td>Seeded random steps; re-running gives the identical file</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Situation</h2>
+<p>A cafe's point-of-sale export for 2023 (10,000 receipts, 8 columns) was too broken to report on:</p>
+<ul>
+<li><strong>Fake values:</strong> cells held the text <code>ERROR</code> or <code>UNKNOWN</code> instead of data, so automated profiling under-reported the damage (6,826 blanks found, versus 10,082 once placeholders were counted).</li>
+<li><strong>Wrong types:</strong> every column loaded as text, so no totals, averages or date analysis were possible.</li>
+<li><strong>Heavy gaps in two fields:</strong> Location was missing in 39.6% of rows and Payment Method in 31.8%, far more than any other column. That pattern points to the till not recording them, not to random errors.</li>
+</ul>
+<h2>Task</h2>
+<p>Produce a dataset fit for revenue reporting and a Power BI dashboard, keeping as many real transactions as possible <strong>without inventing facts</strong>. The cleaned file had to meet six rules: no missing values, correct data types, one price per menu item, Quantity x Price = Total on every row, category mixes preserved, and identical output on every run.</p>
+<p>My guiding principle: <strong>calculate a value exactly where the other columns allow it, estimate it statistically only where no exact route exists, and drop the row only when neither works.</strong></p>
+<h2>Action</h2>
+<p><strong>1. Audit and standardise</strong>
+- Profiled the raw file with <code>ydata-profiling</code>, <code>info()</code> and value counts, which revealed the placeholders and that every item sells at one fixed price.
+- Converted every <code>ERROR</code> / <code>UNKNOWN</code> to <code>NaN</code> first, so later steps saw the true extent of missing data.
+- Converted numeric and date columns with <code>errors='coerce'</code>, so bad values became blanks instead of crashing the pipeline.</p>
+<p><strong>2. Recover values exactly, using the menu's unit economics</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Missing field</th>
+<th>Method</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price Per Unit</td>
+<td>Item's fixed menu price</td>
+<td>533 missing down to 54</td>
+</tr>
+<tr>
+<td>Item</td>
+<td>Reverse price-to-item map, only for prices unique to one item ($3 and $4 are shared, so skipped)</td>
+<td>969 down to 501</td>
+</tr>
+<tr>
+<td>Total Spent / Quantity</td>
+<td>Total = Quantity x Price, Quantity = Total / Price</td>
+<td>502 and 479 missing down to 23 each</td>
+</tr>
+<tr>
+<td>Price Per Unit (no item)</td>
+<td>Total / Quantity, accepted only if it matches a menu price</td>
+<td>Recovered before any guessing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3. Estimate only what can't be calculated</strong>
+- Payment Method and Location have no link to any other column, so I used <strong>distribution-preserving random imputation</strong> (each blank drawn from the observed mix). I rejected mode imputation, which would have pushed a third of the rows into one category and distorted every share-based chart.
+- For the remaining Items, the draw is <strong>restricted to items sold at the row's known price</strong> (a $3.00 row can only become Cake or Juice).
+- A second recovery pass then filled the remaining prices from items and saved 4 more rows.</p>
+<p><strong>4. Remove, validate, and check outliers</strong>
+- Dropped 482 rows (4.82%) that could not be recovered, mostly the 460 with no date. A date can't be calculated, and a text placeholder in a numeric column would break every sum.
+- The IQR method flagged 259 orders at $25.00 (2.7%). Every one was 5 Salads x $5.00, the largest legitimate order, so all were <strong>kept</strong>: unusual is not the same as wrong.
+- Before saving, <code>assert</code> checks stop the notebook if any rule fails.</p>
+<p><strong>5. Found and fixed a bug in my own pipeline</strong></p>
+<p>Testing the output against the business rules (not just counting blanks) showed that <strong>355 rows broke them</strong>. 316 had an item at the wrong price (e.g. "Coffee at $3.00"), and 39 had Quantity x Price not equal to Total.</p>
+<p>The cause was one step: the Item fill drew from all items and ignored the price already known. I made it price-aware and calculated prices from Total / Quantity first. That fixed all 355 rows with no extra rows dropped. I also seeded every random step, and converted three cells whose syntax errors stopped "Run all" before the save step.</p>
+<p><strong>6. Built and reconciled the dashboard</strong>
+- Power BI report with four KPI cards, Location and Payment Method slicers, and revenue by item, day of week and month.
+- Refreshed it on the corrected file and replaced two hand-typed average lines with calculated ones, so every figure now updates with the data.</p>
+<h2>Result</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Raw file</th>
+<th>Cleaned file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows</td>
+<td>10,000</td>
+<td>9,518 (482 removed)</td>
+</tr>
+<tr>
+<td>Missing cells</td>
+<td>10,082</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Columns with correct type</td>
+<td>0 of 8</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td>Item vs Price correlation</td>
+<td>0.80</td>
+<td>1.00 (one price per item, confirmed)</td>
+</tr>
+<tr>
+<td>Rows breaking Quantity x Price = Total</td>
+<td>not checkable</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the data shows</strong>
+- <strong>Revenue follows price, not volume.</strong> Every item sells between 1,141 and 1,243 times, so Salad ($5.00) earns the most ($18,220, 21.5% of revenue) and Cookie ($1.00) the least.
+- <strong>Most orders are small:</strong> 57% of transactions are between $3 and $10. The average order is $8.92.
+- <strong>Sales are flat:</strong> monthly revenue varies about 10% around a $7,075 average, and daily revenue about 6%, with no trend or seasonality.
+- <strong>No dominant channel:</strong> Digital Wallet 33.8%, Credit Card 33.3%, Cash 33.0%; Takeaway 50.7%, In-store 49.3%.</p>
+<p><strong>How far to trust those findings:</strong> a third or more of Payment Method and Location was imputed with a method designed to preserve the observed mix, so near-even splits are partly the expected result of that choice. Together with the flat trend and near-uniform item counts, the pattern suggests synthetic data rather than a real cafe. I state the findings at that confidence level.</p>
+<p><strong>Recommendations</strong>
+1. <strong>Fix data capture at the till first.</strong> Making Payment Method and Location mandatory fields is the highest-confidence, most actionable finding, whatever the imputed splits show.
+2. <strong>Don't favour a payment channel or location yet.</strong> The splits are essentially tied; a non-imputed sample is needed first.
+3. <strong>Check the flat trend against a live POS feed</strong> before treating it as a real demand ceiling.</p>
+<hr />
+<h2>Tech Stack</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3 (pandas, NumPy)</td>
+<td>Cleaning, imputation, validation</td>
+</tr>
+<tr>
+<td>Matplotlib, Seaborn, Plotly</td>
+<td>Static and interactive charts</td>
+</tr>
+<tr>
+<td>ydata-profiling</td>
+<td>Before and after profiling reports</td>
+</tr>
+<tr>
+<td>Power BI (DAX)</td>
+<td>Interactive dashboard</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Repository Structure</h2>
+<pre><code>cafe-sales-data-cleaning-eda/
+|
+|-- Data/
+|   |-- dirty_cafe_sales_csv.xls                      # Raw input data
+|   |-- Clean_Cafe_Sales_Data.csv                     # Cleaned output (9,518 rows)
+|
+|-- Doc/
+|   |-- Cafe_Sales_Data_Cleaning_Documentation.pdf    # Full STAR write-up with before/after charts
+|   |-- Cafe_sales_overview.PNG                       # Dashboard screenshot
+|
+|-- Dirty_Cafe_Sales_Data_cleaning.ipynb              # Cleaning + EDA notebook
+|-- Cafe_Sales_Dashboard.pbix                         # Power BI report
+|-- README.md
+</code></pre>
+<h2>How to Run</h2>
+<ol>
+<li>Clone the repository.</li>
+<li>Install dependencies:
+   <code>bash
+   pip install pandas numpy matplotlib seaborn plotly ydata-profiling "numba&gt;=0.64"</code>
+   Numba 0.64 or later is needed for <code>ydata-profiling</code> to work with NumPy 2.4 (e.g. in current Google Colab).</li>
+<li>Open <code>Dirty_Cafe_Sales_Data_cleaning.ipynb</code> in Jupyter or Colab and choose <strong>Run all</strong>. The validation cell stops the notebook if any cleaning rule fails.</li>
+<li>Open <code>Cafe_Sales_Dashboard.pbix</code> in Power BI Desktop (free) to explore the dashboard, or see the screenshot above.</li>
+</ol>
+<p>Full details of every step, the bug fix and the before/after profiling charts are in <a href="https://github.com/KathituCodes/Dirty-Cafe-Data-Cleaning-and-BI-Dashboard/blob/main/Doc/Cafe_Sales_Data_Cleaning_Documentation.pdf"><code>Doc/Cafe_Sales_Data_Cleaning_Documentation.pdf</code></a>.</p>
+<h2>Author</h2>
+<p><strong>Urbanus Kathitu</strong> | <a href="https://github.com/KathituCodes">github.com/KathituCodes</a></p></div><a class="back" href="#projects">← Back to projects</a></div></section>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -187,11 +827,8 @@ mba:bg('#f3ecdc','#8fb8c9','#2b3a8c')+card(40,34,150,128,`<text x="115" y="56" f
 };
 const projects=[
 {a:'fraud',t:'SIM Swap Fraud Detection',d:'An XGBoost model trained on 120,000 synthetic M-Pesa transactions (33 genuine to 1 fraud) that reached 0.99 precision, with 4 false positives in 24,000 test transactions. A Weight of Evidence scorecard with PSI drift monitoring explains every flag. Deployed on Streamlit.',tg:'Python · XGBoost · LightGBM · Streamlit',url:'https://sim-swap-fraud-detection-in-m-pesa-pzuecggagee65k9kdsyzs4.streamlit.app/'},
-{a:'berka',t:'Loan Default Risk in SQL',d:'SQL analysis of over a million bank transactions to find early signs of default. Customers with the lowest balances defaulted about 13x more often (37.5% vs 2.85%). A Streamlit dashboard lets a credit team watch at-risk accounts without writing SQL.',tg:'SQL · PostgreSQL · Python · Streamlit',url:'https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard'},
-{a:'cafe',t:'Cafe Sales Cleaning and Dashboard',d:'Cleaned 10,000 messy sales records, filling gaps from the cafe\'s own pricing rules. Found an error that put about 4% of sales under the wrong item, kept 95% of records, and built a Power BI dashboard for menu and stocking decisions.',tg:'Python · pandas · Power BI',url:'https://github.com/KathituCodes/Dirty-Cafe-Data-Cleaning-and-BI-Dashboard'},
-{a:'f1',t:'F1 Race Prediction',d:'A gradient boosting model that predicts Formula 1 race results from historical race and driver data.',tg:'Python · Gradient Boosting',todo:'Add your repo link'},
-{a:'face',t:'Facial Recognition App',d:'A Streamlit app that detects and recognises faces in uploaded images.',tg:'Python · Computer vision · Streamlit',todo:'Add your app link'},
-{a:'mba',t:'MBA Admissions Classifier',d:'A classifier that predicts MBA admission outcomes from applicant profiles, with a focus on which features drive each decision.',tg:'Python · Classification',todo:'Add your repo link'}
+{a:'berka',t:'Loan Default Risk in SQL',d:'SQL analysis of over a million bank transactions to find early signs of default. Customers with the lowest balances defaulted about 13x more often (37.5% vs 2.85%). A Streamlit dashboard lets a credit team watch at-risk accounts without writing SQL.',tg:'SQL · PostgreSQL · Python · Streamlit',url:'#berka'},
+{a:'cafe',t:'Cafe Sales Cleaning and Dashboard',d:'Cleaned 10,000 messy sales records, filling gaps from the cafe\'s own pricing rules. Found an error that put about 4% of sales under the wrong item, kept 95% of records, and built a Power BI dashboard for menu and stocking decisions.',tg:'Python · pandas · Power BI',url:'#cafe'}
 ];
 document.getElementById('plist').innerHTML=projects.map(p=>`<article class="pc"><div class="th"><svg viewBox="0 0 320 200" font-family="Inter,sans-serif" role="img" aria-label="${esc(p.t)} illustration">${art[p.a]}</svg></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tg">${esc(p.tg)}</div>${p.url?`<a class="more" href="${esc(p.url)}">Read more →</a>`:`<span class="todo">${esc(p.todo)}</span>`}</article>`).join('');
 const top=document.getElementById('top');
@@ -200,6 +837,10 @@ const onScroll=()=>top.classList.toggle('on',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
 ['about','projects','contact'].forEach(id=>io.observe(document.getElementById(id)));
+const pp=['berka','cafe'];
+const route=()=>{const h=location.hash.slice(1);const on=pp.includes(h);document.body.classList.toggle('page',on);pp.forEach(id=>document.getElementById(id).classList.toggle('on',id===h));if(on){scrollTo({top:0,behavior:'instant'});return}const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())};
+addEventListener('hashchange',route);route();
+
 
 }
 </script>
