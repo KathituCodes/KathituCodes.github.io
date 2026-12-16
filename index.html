@@ -213,6 +213,408 @@ body.page .pp.on{display:block}
 .md a{color:var(--b2)}
 .md a img{border:0}
 </style>
+<section class="pp" id="fraud"><div class="in"><a class="back" href="#projects">← Back to projects</a><h1>SIM Swap Fraud Detection in Kenya's M&#8209;Pesa Ecosystem</h1><div class="acts"><a class="pri" href="https://sim-swap-fraud-detection-in-m-pesa-pzuecggagee65k9kdsyzs4.streamlit.app/">Live Streamlit app</a><a class="" href="https://github.com/KathituCodes/SIM-Swap-Fraud-Detection-in-MPesas-Kenya-Ecosystem/blob/main/reports/SIM_Swap_Fraud_Detection_Documentation_Report.docx.pdf">Documentation (PDF)</a><a class="" href="https://github.com/KathituCodes/SIM-Swap-Fraud-Detection-in-MPesas-Kenya-Ecosystem">GitHub repository</a><a class="" href="https://www.kaggle.com/datasets/calebboen/mpesa-transactions-fraud">Dataset (Kaggle)</a></div><div class="md">
+<p>A supervised machine learning system that flags SIM swap style account drains in M-Pesa transactions and explains every decision for regulatory audit.</p>
+<hr />
+<h2>The Problem</h2>
+<p>SIM swap fraud lets criminals take over a victim's phone number, reset their M-Pesa PIN and drain their wallet and linked credit lines (Fuliza, M-Shwari) within minutes. Kenyan mobile banking fraud losses rose 344% to KSh 810 million in 2024, and INTERPOL reports a 327% rise in SIM swap fraud in Kenya. Current defences are reactive. This project scores each transaction as it happens.</p>
+<h2>Approach</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What was done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Exploration &amp; preparation</td>
+<td>120,000 synthetic transactions, 33:1 class imbalance. Engineered four SIM swap proxy features (balance wipeout, depletion rate, balance ratio, high value)</td>
+</tr>
+<tr>
+<td>2. Model selection</td>
+<td>Non-linear boundaries and multicollinearity pointed to gradient boosted trees</td>
+</tr>
+<tr>
+<td>3. Training</td>
+<td>Logistic Regression baseline, XGBoost (primary), LightGBM. Tuned with RandomizedSearchCV and class weighting</td>
+</tr>
+<tr>
+<td>4. Interpretability</td>
+<td>WoE logistic regression scorecard for regulator-friendly explanations, plus PSI drift monitoring</td>
+</tr>
+<tr>
+<td>5. Deployment</td>
+<td>Two-layer Streamlit app on Streamlit Community Cloud</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Results (24,000-transaction test set)</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XGBoost</strong> (real-time blocking)</td>
+<td>0.99</td>
+<td>0.66</td>
+<td>0.79</td>
+<td>0.82</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>0.95</td>
+<td>0.65</td>
+<td>0.77</td>
+<td>0.82</td>
+</tr>
+<tr>
+<td><strong>WoE Scorecard</strong> (audit layer)</td>
+<td>0.40</td>
+<td>0.67</td>
+<td>0.50</td>
+<td>0.83</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>0.52</td>
+<td>0.66</td>
+<td>0.58</td>
+<td>0.83</td>
+</tr>
+</tbody>
+</table></div>
+<p>XGBoost raised only 4 false positives in 24,000 transactions. Recall is capped at about 0.66 because the remaining fraud looks identical to legitimate traffic without true SIM swap signals (swap timestamps, device changes). See the documentation for the full analysis and limitations.</p>
+<h2>The App</h2>
+<ul>
+<li><strong>Check a Transaction:</strong> instant XGBoost fraud risk score</li>
+<li><strong>Scorecard Audit:</strong> feature-by-feature explanation of each decision</li>
+<li><strong>Model Results:</strong> side-by-side comparison of all four models</li>
+</ul>
+<h2>Repository Structure</h2>
+<pre><code>├── app.py                  Streamlit app
+├── requirements.txt        Pinned dependencies
+├── models/                 Trained models, WoE bins and app config
+├── notebooks/              Full Colab notebook (EDA to deployment)
+└── reports/                Documentation report and data profile
+</code></pre>
+<h2>Run Locally</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+streamlit run app.py
+</code></pre>
+<p>Requires Python 3.13.</p>
+<h2>Revision: Reviewer Feedback (December 2026)</h2>
+<details>
+<summary>How four reviewer suggestions were tested, with before and after results</summary>
+<p>A reviewer suggested four changes to the feature generation and imbalance handling. This section records how each was handled, step by step, so the reasoning and evidence stay with the code.
+This log records how the reviewer's feedback on the notebook was handled, step by step: what was raised, where it applied in the notebook, what was found, what changed, and the effect on the models.</p>
+<h3>1. The feedback</h3>
+<blockquote>
+<p>Perhaps a few considerations for the feature generation
+1. ratio of the amount to the receiver balance before
+2. ratio of the amount sent to the receiver balance after
+3. Also create a feature using the time, it looks like the fraud is higher from 9pm to 4 am in the morning. You can divide the day into 2 or 3
+4. I see the data is highly imbalanced, could you consider resampling?</p>
+</blockquote>
+<h3>2. Pre-fix audit: problems found before any feature work</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Severity</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>The notebook in <code>notebooks/</code> was an empty 2-byte file (a single line break), both on GitHub and in the local copy. The full notebook (150 cells, about 7 MB) existed only in commit <code>3245174</code> ("Created using Colab"). Moving it into <code>notebooks/</code> with GitHub's web rename (commit <code>7defd52</code>) replaced it with an empty file. Anyone opening the repository, including the reviewer, would see nothing.</td>
+<td>Critical</td>
+<td>Restored from git history, then edited</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>reports/mpesa_profile_report.html</code> had the same problem: 2 bytes after the move into <code>reports/</code>.</td>
+<td>High</td>
+<td>Restored the 4.3 MB original from history</td>
+</tr>
+<tr>
+<td>C</td>
+<td>The README listed <code>.streamlit/config.toml</code>, which has never existed in the repository.</td>
+<td>Low</td>
+<td>Removed the line from the README</td>
+</tr>
+<tr>
+<td>D</td>
+<td>The "Class Imbalance Strategy (No SMOTE)" cell printed comparison numbers (precision 0.88 vs 0.66 with SMOTE) that no code in the notebook produced. They also contradict the final XGBoost precision of 0.99. A reviewer cannot verify them.</td>
+<td>Medium</td>
+<td>Replaced with a reproducible experiment (section 6)</td>
+</tr>
+<tr>
+<td>E</td>
+<td>The <code>is_high_value</code> threshold (90th percentile of <code>amount</code>) is computed on the full dataset before the train/test split, a small leak of test information into a feature.</td>
+<td>Low</td>
+<td>Not changed in this round, to keep the before/after comparison clean. Logged for the next revision</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. Where each review point applied</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Review point</th>
+<th>Notebook location</th>
+<th>Existed already?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. amount / receiver balance before</td>
+<td>Phase 1, Step 17 (feature engineering)</td>
+<td>No. <code>receiver_balance_before</code> was used only as a raw column</td>
+</tr>
+<tr>
+<td>2. amount / receiver balance after</td>
+<td>Phase 1, Step 17</td>
+<td>No. <code>receiver_balance_after</code> was used only as a raw column</td>
+</tr>
+<tr>
+<td>3. Time-of-day period</td>
+<td>Phase 1, Step 12 (fraud rate by hour chart) and Step 17</td>
+<td>No. <code>hour</code> was used as a raw number 0 to 23</td>
+</tr>
+<tr>
+<td>4. Resampling</td>
+<td>Phase 3, Step 3 (class imbalance strategy)</td>
+<td>Partly. Imbalance was handled with class weighting (<code>scale_pos_weight=33</code>, <code>class_weight='balanced'</code>). No resampling was implemented, and the claimed SMOTE comparison had no code</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4. Points 1 and 2: receiver balance ratios</h3>
+<p><strong>Change.</strong> New cell, Phase 1 Step 17b:</p>
+<pre><code class="language-python">df_clean['amount_to_receiver_before'] = df_clean['amount'] / (df_clean['receiver_balance_before'] + 1)
+df_clean['amount_to_receiver_after']  = df_clean['amount'] / (df_clean['receiver_balance_after'] + 1)
+</code></pre>
+<p>The <code>+ 1</code> prevents division by zero when a receiver starts at KES 0, matching the existing sender features. Both columns were added to <code>scale_cols</code> in Phase 3 Step 2 so Logistic Regression sees them on the same scale as the other numeric features. Trees are not affected by scaling.</p>
+<p><strong>Finding to report back to the reviewer.</strong> In this dataset <code>receiver_balance_after = receiver_balance_before + amount</code> in 100% of rows (checked in Phase 5). That makes the second ratio a fixed function of the first: <code>after_ratio ≈ before_ratio / (1 + before_ratio)</code>. Their rank order is identical, so a tree model splits on them identically, and feature 2 cannot add information beyond feature 1. Both were added as requested, and the ablation in section 6 measures their combined value.</p>
+<h3>5. Point 3: time-of-day period</h3>
+<p><strong>Check before building.</strong> The notebook's own chart (Phase 1 Step 12) does not support a consistent 9pm to 4am effect:</p>
+<ul>
+<li>The hourly fraud rate ranges from about 2.5% to 3.4%.</li>
+<li>With about 5,000 transactions per hour, the 95% sampling noise on each hour is about ±0.47 percentage points, so most of that range is noise.</li>
+<li>21:00 and 04:00 are the two highest hours, but 22:00, 23:00, 00:00, 01:00 and 02:00 are all below the 2.93% average. Midnight is the lowest hour of the day.</li>
+</ul>
+<p>The reviewer may have read the two end points of the window as a trend. This was added as a markdown observation under the chart.</p>
+<p><strong>Change.</strong> The feature was still built, so the claim is tested rather than dismissed. Three periods, with <code>day</code> as the reference category:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Hours</th>
+<th>Column</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>night</td>
+<td>21:00 to 04:59</td>
+<td><code>time_period_night</code></td>
+</tr>
+<tr>
+<td>day</td>
+<td>05:00 to 16:59</td>
+<td>reference (no column)</td>
+</tr>
+<tr>
+<td>evening</td>
+<td>17:00 to 20:59</td>
+<td><code>time_period_evening</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The new cell prints the fraud rate per period with a 95% confidence interval, so a difference can be judged against noise.</p>
+<h3>6. Point 4: resampling</h3>
+<p><strong>Change.</strong> New cell, Phase 3 Step 3b. Six strategies compared with 5-fold stratified cross-validation on the training set only, all using the same fixed XGBoost settings so only the imbalance handling changes:</p>
+<ol>
+<li>Class weighting, <code>scale_pos_weight=33</code> (current approach)</li>
+<li>No handling (reference)</li>
+<li>Random undersampling to 1:1</li>
+<li>Random undersampling to 1:5</li>
+<li>Random oversampling to 1:1</li>
+<li>SMOTENC to 1:5</li>
+</ol>
+<p><strong>How leakage is prevented.</strong> Each sampler sits inside an <code>imblearn</code> pipeline, so it is applied only to the training rows of each fold. Validation folds and the 24,000-row test set keep the real 2.9% fraud rate.</p>
+<p><strong>Why SMOTENC instead of SMOTE.</strong> Most columns are one-hot flags. Plain SMOTE would create impossible values such as <code>device_type_smartphone = 0.4</code>. SMOTENC interpolates only numeric columns and copies flags from a real neighbour.</p>
+<p><strong>Decision rule.</strong> Judge by PR-AUC and F1 on the fraud class. If class weighting is within one fold standard deviation of the best resampler, keep class weighting, because it uses only real transactions. Switch only if a resampler is clearly better.</p>
+<p>The same cell runs a feature ablation (original features, + receiver ratios, + time period, all features) to measure whether the new features add signal.</p>
+<h3>7. Streamlit app</h3>
+<p><code>app.py</code> builds the model's input row in <code>engineer_features()</code>. It now also computes the four new features using the same formulas and hour bins as the notebook. The function selects columns by the names stored in the XGBoost model, so:</p>
+<ul>
+<li>With the current (old) model files, the extra columns are ignored and the app behaves as before. Deploying this <code>app.py</code> alone is safe.</li>
+<li>After retraining, the new model expects the new columns and the app supplies them. The scaler's column list is read from <code>scaler.pkl</code>, so the two new scaled columns are picked up automatically.</li>
+</ul>
+<p>The notebook's <code>%%writefile deploy/app.py</code> cell was updated with the same change so a future re-export does not undo it.</p>
+<h3>8. Results: before and after</h3>
+<p>The notebook was re-run end to end on the full 120,000-row dataset. "Before" values come from the previously deployed <code>models/app_config.json</code>. All figures are on the same 24,000-row test set.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Precision (before → after)</th>
+<th>Recall</th>
+<th>F1</th>
+<th>AUC-ROC</th>
+<th>False positives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XGBoost (primary)</td>
+<td>0.9914 → 0.9914</td>
+<td>0.6553 → 0.6553</td>
+<td>0.7890 → 0.7890</td>
+<td>0.8209 → 0.8229</td>
+<td>4 → 4</td>
+</tr>
+<tr>
+<td>LightGBM</td>
+<td>0.9603 → 0.9519</td>
+<td>0.6538 → 0.6481</td>
+<td>0.7780 → 0.7712</td>
+<td>0.8267 → 0.8241</td>
+<td>19 → 23</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>0.5219 → 0.5213</td>
+<td>0.6624 → 0.6638</td>
+<td>0.5838 → 0.5840</td>
+<td>0.8343 → 0.8332</td>
+<td>426 → 428</td>
+</tr>
+<tr>
+<td>WoE Scorecard</td>
+<td>0.3971 → 0.3971</td>
+<td>0.6681 → 0.6681</td>
+<td>0.4981 → 0.4981</td>
+<td>0.8304 → 0.8304</td>
+<td>712 → 712</td>
+</tr>
+</tbody>
+</table></div>
+<p>XGBoost makes the same decisions as before (460 fraud caught, 4 false positives). The WoE scorecard does not use the new features, so it is unchanged. The small LightGBM change comes from the hyperparameter search picking a different configuration, not from the new features adding signal.</p>
+<p><strong>Resampling comparison</strong> (XGBoost, fixed settings, 5-fold CV on training data only):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>PR-AUC (± sd)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class weighting (<code>scale_pos_weight=33</code>)</td>
+<td>0.9932</td>
+<td>0.6638</td>
+<td>0.7955</td>
+<td>0.6929 ± 0.0185</td>
+</tr>
+<tr>
+<td>No handling (reference)</td>
+<td>0.9963</td>
+<td>0.6624</td>
+<td>0.7955</td>
+<td>0.6931 ± 0.0179</td>
+</tr>
+<tr>
+<td>Random undersampling 1:1</td>
+<td>0.9235</td>
+<td>0.6645</td>
+<td>0.7712</td>
+<td>0.6889 ± 0.0182</td>
+</tr>
+<tr>
+<td>Random undersampling 1:5</td>
+<td>0.9930</td>
+<td>0.6617</td>
+<td>0.7940</td>
+<td>0.6933 ± 0.0159</td>
+</tr>
+<tr>
+<td>Random oversampling 1:1</td>
+<td>0.9868</td>
+<td>0.6638</td>
+<td>0.7935</td>
+<td>0.6931 ± 0.0195</td>
+</tr>
+<tr>
+<td>SMOTENC 1:5</td>
+<td>0.9961</td>
+<td>0.6556</td>
+<td>0.7906</td>
+<td>0.6868 ± 0.0174</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Feature ablation</strong> (class weighting, same CV):</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Feature set</th>
+<th>F1</th>
+<th>PR-AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original features</td>
+<td>0.7957</td>
+<td>0.6929</td>
+</tr>
+<tr>
+<td>+ receiver ratios</td>
+<td>0.7954</td>
+<td>0.6933</td>
+</tr>
+<tr>
+<td>+ time period</td>
+<td>0.7957</td>
+<td>0.6926</td>
+</tr>
+<tr>
+<td>All features</td>
+<td>0.7955</td>
+<td>0.6929</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Time period check:</strong> fraud rate is 2.96% by day, 2.92% in the evening and 2.88% at night (95% intervals ±0.14 to ±0.23). The night rate is slightly lower, not higher.</p>
+<p><strong>Conclusions for the reviewer</strong></p>
+<ol>
+<li><strong>Receiver ratios:</strong> added and tested. They add no measurable signal (PR-AUC +0.0004, noise ±0.018). The two ratios rank transactions identically (Spearman 1.0), because receiver balances always update exactly by the amount.</li>
+<li><strong>Time period:</strong> added and tested. The data shows no 9pm to 4am fraud peak, and the feature adds no signal.</li>
+<li><strong>Resampling:</strong> tested five alternatives without leakage. None beats class weighting beyond fold noise, and 1:1 undersampling is clearly worse on precision. Class weighting is kept. Even no imbalance handling scores the same, because most fraud is caught by a single balance-wipeout split.</li>
+<li><strong>Why nothing moved:</strong> the features are built from the same columns the model already uses. The roughly one third of fraud that the models miss looks like legitimate traffic on every available column. Raising recall needs new information, such as SIM swap timestamps and device-change events, not new combinations of existing columns.</li>
+</ol>
+<p>The new features stay in the deployed model, so the app and the notebook match. They do not change any XGBoost decision on the test set.</p>
+<p><strong>Run note:</strong> the re-run used scikit-learn 1.6.1, XGBoost 3.4.1, LightGBM 4.7.0 and pandas 2.2.3. LightGBM now uses <code>n_jobs=1</code> per fit. With all cores per fit inside a parallel search, the CPU was oversubscribed and tuning stalled for over an hour. This change only affects speed.</p>
+</details>
+<hr />
+<h2>Tech Stack</h2>
+<p>Python, pandas, scikit-learn, XGBoost, LightGBM, scorecardpy, Matplotlib, Streamlit</p>
+<hr />
+<p><strong>Author:</strong> Urbanus Kathitu (<a href="https://github.com/KathituCodes">Kat.Codes</a>)</p></div><a class="back" href="#projects">← Back to projects</a></div></section>
 <section class="pp" id="berka"><div class="in"><a class="back" href="#projects">← Back to projects</a><h1>Berka Bank: Spotting Risky Loans with SQL</h1><div class="acts"><a class="pri" href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">Live Streamlit dashboard</a><a class="" href="https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard/blob/main/Doc/Berka_Bank_Loan_Default_Risk_Documentation..pdf">Documentation (PDF)</a><a class="" href="https://github.com/KathituCodes/Berka-Bank-SQL-Analytics-and-Dashboard">GitHub repository</a></div><div class="md">
 <p>Using SQL on <strong>1,056,320 real bank transactions</strong>, I built three early-warning signals for loan default and shipped them as a live, interactive dashboard. The strongest signal: <strong>borrowers in the lowest 20% by average balance defaulted at 37.50%, about 13 times the 2.85% rate of the highest 20%.</strong></p>
 <p><strong><a href="https://sql-analytics-with-app-dashboard-on-the-berka-bank-dataset-vwb.streamlit.app/">View the live dashboard</a></strong></p>
@@ -829,7 +1231,7 @@ face:bg('#eae6f4','#2b3a8c','#e9c6a8')+card(70,26,180,144,`<rect x="86" y="40" w
 mba:bg('#f3ecdc','#8fb8c9','#2b3a8c')+card(40,34,150,128,`<text x="115" y="56" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2129">Applicant</text>${['GMAT','GPA','Work years'].map((t,i)=>`<text x="54" y="${80+i*22}" font-size="10" fill="#4b5260">${t}</text><rect x="118" y="${71+i*22}" width="58" height="11" rx="3" fill="#eef0f3"/>`).join('')}`)+card(200,64,90,78,`<path d="M245 80 l26 10 -26 10 -26 -10z" fill="#2b3a8c"/><rect x="241" y="96" width="8" height="12" fill="#2b3a8c"/><text x="245" y="130" font-size="12" font-weight="800" text-anchor="middle" fill="#3aa76d">Admit</text>`)
 };
 const projects=[
-{a:'fraud',t:'SIM Swap Fraud Detection',d:'An XGBoost model trained on 120,000 synthetic M-Pesa transactions (33 genuine to 1 fraud) that reached 0.99 precision, with 4 false positives in 24,000 test transactions. A Weight of Evidence scorecard with PSI drift monitoring explains every flag. Deployed on Streamlit.',tg:'Python · XGBoost · LightGBM · Streamlit',url:'https://sim-swap-fraud-detection-in-m-pesa-pzuecggagee65k9kdsyzs4.streamlit.app/'},
+{a:'fraud',t:'SIM Swap Fraud Detection',d:'An XGBoost model trained on 120,000 synthetic M-Pesa transactions (33 genuine to 1 fraud) that reached 0.99 precision, with 4 false positives in 24,000 test transactions. A Weight of Evidence scorecard with PSI drift monitoring explains every flag. Deployed on Streamlit.',tg:'Python · XGBoost · LightGBM · Streamlit',url:'#fraud'},
 {a:'berka',t:'Loan Default Risk in SQL',d:'SQL analysis of over a million bank transactions to find early signs of default. Customers with the lowest balances defaulted about 13x more often (37.5% vs 2.85%). A Streamlit dashboard lets a credit team watch at-risk accounts without writing SQL.',tg:'SQL · PostgreSQL · Python · Streamlit',url:'#berka'},
 {a:'cafe',t:'Cafe Sales Cleaning and Dashboard',d:'Cleaned 10,000 messy sales records, filling gaps from the cafe\'s own pricing rules. Found an error that put about 4% of sales under the wrong item, kept 95% of records, and built a Power BI dashboard for menu and stocking decisions.',tg:'Python · pandas · Power BI',url:'#cafe'}
 ];
@@ -840,7 +1242,7 @@ const onScroll=()=>top.classList.toggle('on',scrollY>40);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});
 ['about','projects','contact'].forEach(id=>io.observe(document.getElementById(id)));
-const pp=['berka','cafe'];
+const pp=['fraud','berka','cafe'];
 const route=()=>{const h=location.hash.slice(1);const on=pp.includes(h);document.body.classList.toggle('page',on);pp.forEach(id=>document.getElementById(id).classList.toggle('on',id===h));if(on){scrollTo({top:0,behavior:'instant'});return}const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())};
 addEventListener('hashchange',route);route();
 
